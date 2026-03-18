@@ -1,0 +1,20 @@
+# argocd_webhook_url: Your Argo CD server URL + /api/webhook
+# Find it via: aws eks describe-capability --cluster-name <cluster> --capability-name <capability> \
+#   --query 'capability.configuration.argoCd.argoCdServerUrl' --output text
+argocd_webhook_url = "https://abc123.eks-capabilities.us-west-2.amazonaws.com/api/webhook"
+
+# codeconnections_prefix: Everything before the owner/repo portion of the CodeConnections URL.
+# Derived from your CodeConnections connection ARN:
+#   arn:aws:codeconnections:<region>:<account-id>:connection/<connection-id>
+# becomes:
+#   https://codeconnections.<region>.amazonaws.com/git-http/<account-id>/<region>/<connection-id>
+codeconnections_prefix = "https://codeconnections.us-west-2.amazonaws.com/git-http/123456789012/us-west-2/abcdef01-2345-6789-abcd-ef0123456789"
+
+# Shared secrets — generate with: openssl rand -hex 32
+github_webhook_secret = ""
+argocd_webhook_secret = ""
+
+tags = {
+  Project   = "argocd-webhook-proxy"
+  ManagedBy = "terraform"
+}
